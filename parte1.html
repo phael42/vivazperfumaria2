@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vivoz Perfumaria</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+  background-color: #f8f9fa;
+}
+
+.navbar {
+  background: linear-gradient(90deg, #0d6efd, #6f42c1);
+}
+
+h1, h2 {
+  color: #6f42c1;
+}
+
+.card img {
+  height: 250px;
+  object-fit: cover;
+}
+
+.btn-primary {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.card {
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.carousel-caption {
+  background: rgba(0,0,0,0.5);
+  border-radius: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- MENU -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+<div class="container">
+<a class="navbar-brand" href="#">Vivoz</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#produtos">Produtos</a></li>
+<li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+<li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+</ul>
+
+<button class="btn btn-warning ms-3" data-bs-toggle="offcanvas" data-bs-target="#carrinho">
+🛒 (<span id="contador">0</span>)
+</button>
+
+</div>
+</div>
+</nav>
+
+<!-- CARRINHO -->
+<div class="offcanvas offcanvas-end" id="carrinho">
+<div class="offcanvas-header">
+<h5>🛒 Carrinho</h5>
+<button class="btn-close" data-bs-dismiss="offcanvas"></button>
+</div>
+
+<div class="offcanvas-body">
+<ul id="listaCarrinho" class="list-group mb-3"></ul>
+
+<h5>Total: R$ <span id="total">0</span></h5>
+
+<button class="btn btn-success w-100 mt-3" onclick="finalizarCompra()">Finalizar Compra</button>
+<button class="btn btn-danger w-100 mt-2" onclick="limparCarrinho()">Limpar Carrinho</button>
+</div>
+</div>
+
+<!-- CARROSSEL -->
+<div id="carouselExample" class="carousel slide">
+<div class="carousel-inner">
+
+<div class="carousel-item active">
+<img src="https://via.placeholder.com/1200x400" class="d-block w-100">
+<div class="carousel-caption">
+<h2>Bem-vindo à Vivoz</h2>
+<p>Uma nova experiência em fragrâncias está começando</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://via.placeholder.com/1200x400" class="d-block w-100">
+<div class="carousel-caption">
+<h2>Nova Marca</h2>
+<p>Conheça a Vivoz, uma nova marca de perfumaria feita para você</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://via.placeholder.com/1200x400" class="d-block w-100">
+<div class="carousel-caption">
+<h2>Qualidade desde o início</h2>
+<p>Produtos selecionados com cuidado para você</p>
+</div>
+</div>
+
+</div>
+
+<button class="carousel-control-prev" data-bs-target="#carouselExample" data-bs-slide="prev">
+<span class="carousel-control-prev-icon"></span>
+</button>
+
+<button class="carousel-control-next" data-bs-target="#carouselExample" data-bs-slide="next">
+<span class="carousel-control-next-icon"></span>
+</button>
+</div>
+
+<!-- DESTAQUE -->
+<div class="container text-center mt-5">
+<h2>Destaques</h2>
+<p>Nossos primeiros produtos disponíveis</p>
+</div>
+
+<!-- PRODUTOS -->
+<div class="container mt-4" id="produtos">
+<div class="row">
+
+<div class="col-md-4 mb-4">
+<div class="card">
+<img src="download.jpg">
+<div class="card-body">
+<h5>Perfume Floral</h5>
+<p class="text-success fw-bold">R$ 120,00</p>
+<button class="btn btn-primary w-100" onclick="adicionarCarrinho('Perfume Floral',120)">Comprar</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-4 mb-4">
+<div class="card">
+<img src="download (1).jpg">
+<div class="card-body">
+<h5>Perfume Amadeirado</h5>
+<p class="text-success fw-bold">R$ 150,00</p>
+<button class="btn btn-primary w-100" onclick="adicionarCarrinho('Perfume Amadeirado',150)">Comprar</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-4 mb-4">
+<div class="card">
+<img src="download (2).jpg">
+<div class="card-body">
+<h5>Kit Presente <span class="badge bg-warning text-dark">Mais procurado</span></h5>
+<p class="text-success fw-bold">R$ 200,00</p>
+<button class="btn btn-primary w-100" onclick="adicionarCarrinho('Kit Presente',200)">Comprar</button>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- VANTAGENS -->
+<div class="container text-center mt-5">
+<h2>Por que escolher a Vivoz?</h2>
+
+<div class="row mt-4">
+<div class="col-md-4">
+<h4>🌟 Qualidade</h4>
+<p>Produtos selecionados com alto padrão.</p>
+</div>
+
+<div class="col-md-4">
+<h4>🚚 Entrega rápida</h4>
+<p>Receba rapidamente.</p>
+</div>
+
+<div class="col-md-4">
+<h4>💎 Exclusividade</h4>
+<p>Fragrâncias únicas.</p>
+</div>
+</div>
+</div>
+
+<!-- SOBRE -->
+<div class="container mt-5" id="sobre">
+<h2>Sobre a Vivoz</h2>
+
+<p>A Vivoz Perfumaria é uma empresa em início de atuação, criada com o objetivo de oferecer produtos de qualidade e conquistar seu espaço no mercado.</p>
+
+<h4>Missão</h4>
+<p>Oferecer qualidade e bem-estar.</p>
+
+<h4>Visão</h4>
+<p>Ser referência em perfumaria.</p>
+
+<h4>Valores</h4>
+<p>Qualidade, inovação e respeito.</p>
+
+<h4>Público-alvo</h4>
+<p>Homens e mulheres que buscam sofisticação.</p>
+
+<h4>Objetivo</h4>
+<p>Facilitar compras online.</p>
+</div>
+
+<!-- CONTATO -->
+<div class="container mt-5 mb-5" id="contato">
+<h2>Contato</h2>
+<p>Email: vivaz@gmail.com</p>
+<p>WhatsApp: (31) 99100-3026</p>
+<p>Belo Horizonte - MG</p>
+<p>Estamos em fase inicial e em constante crescimento.</p>
+</div>
+
+<!-- RODAPÉ -->
+<footer class="bg-dark text-white text-center p-3">
+<p>© 2026 Vivoz Perfumaria</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+let total = 0;
+let contador = 0;
+
+function adicionarCarrinho(nome, preco) {
+  const lista = document.getElementById("listaCarrinho");
+
+  const item = document.createElement("li");
+  item.className = "list-group-item d-flex justify-content-between";
+
+  item.innerHTML = `${nome} - R$ ${preco}
+  <button class="btn btn-danger btn-sm" onclick="removerItem(this, ${preco})">X</button>`;
+
+  lista.appendChild(item);
+
+  total += preco;
+  contador++;
+
+  atualizar();
+
+  new bootstrap.Offcanvas(document.getElementById('carrinho')).show();
+}
+
+function removerItem(btn, preco) {
+  btn.parentElement.remove();
+  total -= preco;
+  contador--;
+  atualizar();
+}
+
+function atualizar() {
+  document.getElementById("total").textContent = total;
+  document.getElementById("contador").textContent = contador;
+}
+
+function limparCarrinho() {
+  document.getElementById("listaCarrinho").innerHTML = "";
+  total = 0;
+  contador = 0;
+  atualizar();
+}
+
+function finalizarCompra() {
+  if (contador === 0) {
+    alert("Carrinho vazio!");
+  } else {
+    alert("Compra finalizada!");
+    limparCarrinho();
+  }
+}
+</script>
+
+</body>
+</html>
